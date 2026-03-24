@@ -1,0 +1,95 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #06041a;
+  --bg2: #0d0b2a;
+  --bg3: #141240;
+  --bg4: #1a1850;
+
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass2: rgba(255, 255, 255, 0.09);
+  --glass3: rgba(255, 255, 255, 0.14);
+
+  --border: rgba(255, 255, 255, 0.10);
+  --border2: rgba(255, 255, 255, 0.18);
+  --border3: rgba(255, 255, 255, 0.28);
+
+  --cyan: #00f5ff;
+  --cyan2: #00c8d4;
+  --purple: #a855f7;
+  --purple2: #7c3aed;
+  --pink: #ff006e;
+  --green: #00ff88;
+  --amber: #ffb700;
+  --blue: #3b82f6;
+
+  --text: #e8e4ff;
+  --text2: #9d96c8;
+  --text3: #4a4470;
+
+  --sidebar-w: 240px;
+  --topbar-h: 62px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+}
+
+/* ── Light theme overrides ───────────────────────────────────── */
+[data-theme="light"] {
+  --bg:    #f0f2ff;
+  --bg2:   #e4e7f8;
+  --bg3:   #d8dcf5;
+  --bg4:   #cdd2f0;
+
+  --glass:  rgba(255, 255, 255, 0.60);
+  --glass2: rgba(255, 255, 255, 0.80);
+  --glass3: rgba(255, 255, 255, 0.95);
+
+  --border:  rgba(100, 110, 200, 0.18);
+  --border2: rgba(100, 110, 200, 0.30);
+  --border3: rgba(100, 110, 200, 0.45);
+
+  --cyan:   #0077cc;
+  --cyan2:  #005fa3;
+  --purple: #6d28d9;
+  --purple2:#5b21b6;
+  --pink:   #db0060;
+  --green:  #007a40;
+  --amber:  #b45309;
+  --blue:   #1d4ed8;
+
+  --text:  #1a1840;
+  --text2: #4a4880;
+  --text3: #9896c0;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Exo 2', sans-serif;
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* Selection */
+::selection { background: rgba(168, 85, 247, 0.3); color: var(--text); }
+
+/* Focus */
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+
+button { cursor: pointer; font-family: 'Exo 2', sans-serif; }
+input, select, textarea { font-family: 'Exo 2', sans-serif; }
