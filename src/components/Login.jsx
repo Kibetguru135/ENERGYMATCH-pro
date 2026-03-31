@@ -1,23 +1,38 @@
 import { useState } from 'react'
+import { loginUser, registerUser } from '../api.js'
 
-const DEMO = { name: 'Demo User', email: 'demo@energymatch.app' }
-
-export default function Login({ onLogin }) {
-  const [tab, setTab] = useState('login')
-  const [name, setName] = useState('')
+export default function Login({ onLogin, theme, toggleTheme }) {
+  const [tab,   setTab]   = useState('login')
+  const [name,  setName]  = useState('')
   const [email, setEmail] = useState('')
-  const [pass, setPass] = useState('')
-  const [err, setErr] = useState('')
+  const [pass,  setPass]  = useState('')
+  const [err,   setErr]   = useState('')
+  const [busy,  setBusy]  = useState(false)
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
     setErr('')
     if (!email || !pass) { setErr('Please fill in all fields.'); return }
     if (tab === 'register' && !name) { setErr('Please enter your name.'); return }
-    onLogin({ name: tab === 'register' ? name : (email.split('@')[0]), email })
-  }
 
-  const demoLogin = () => onLogin(DEMO)
+    setBusy(true)
+    try {
+      let res
+      if (tab === 'login') {
+        res = await loginUser({ email, password: pass })
+      } else {
+        res = await registerUser({ name, email, password: pass })
+      }
+      // Backend returns { user: { name, email, ... } }
+      onLogin(res.data.user)
+    } catch (error) {
+      // Show the error message from the backend if available
+      const msg = error.response?.data?.message || 'Something went wrong. Please try again.'
+      setErr(msg)
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <div className="login-page">
@@ -26,6 +41,15 @@ export default function Login({ onLogin }) {
         <div className="orb orb-2" />
         <div className="orb orb-3" />
       </div>
+
+      {/* Theme toggle on login screen */}
+      <button
+        onClick={toggleTheme}
+        style={{ position:'absolute', top:20, right:20, background:'none', border:'1px solid var(--border)', borderRadius:8, padding:'6px 10px', color:'var(--text2)', cursor:'pointer', fontSize:'1rem' }}
+      >
+        {theme === 'dark' ? '☀️' : '🌙'}
+      </button>
+
       <div className="login-card">
         <div className="login-logo">
           <div className="login-logo-icon">EM</div>
@@ -34,8 +58,8 @@ export default function Login({ onLogin }) {
         </div>
 
         <div className="login-tab-row">
-          <div className={`login-tab ${tab === 'login' ? 'active' : ''}`} onClick={() => { setTab('login'); setErr('') }}>Sign In</div>
-          <div className={`login-tab ${tab === 'register' ? 'active' : ''}`} onClick={() => { setTab('register'); setErr('') }}>Register</div>
+          <div className={`login-tab ${tab==='login'?'active':''}`}    onClick={() => { setTab('login');    setErr('') }}>Sign In</div>
+          <div className={`login-tab ${tab==='register'?'active':''}`} onClick={() => { setTab('register'); setErr('') }}>Register</div>
         </div>
 
         <form onSubmit={submit}>
@@ -53,16 +77,17 @@ export default function Login({ onLogin }) {
             <label className="form-label">Password</label>
             <input className="form-input" type="password" placeholder="••••••••" value={pass} onChange={e => setPass(e.target.value)} />
           </div>
-          {err && <div style={{ color: 'var(--pink)', fontSize: '0.8rem', marginBottom: '8px' }}>{err}</div>}
-          <button className="login-btn" type="submit">
-            {tab === 'login' ? 'SIGN IN' : 'CREATE ACCOUNT'}
+
+          {err && (
+            <div style={{ color:'var(--pink)', fontSize:'0.8rem', marginBottom:10, padding:'8px 12px', background:'rgba(255,0,110,0.08)', borderRadius:8, border:'1px solid rgba(255,0,110,0.2)' }}>
+              {err}
+            </div>
+          )}
+
+          <button className="login-btn" type="submit" disabled={busy}>
+            {busy ? 'PLEASE WAIT…' : tab === 'login' ? 'SIGN IN' : 'CREATE ACCOUNT'}
           </button>
         </form>
-
-        <div className="divider">or</div>
-        <button className="btn btn-full" style={{ textAlign: 'center' }} onClick={demoLogin}>
-          Continue as Demo User →
-        </button>
       </div>
     </div>
   )
